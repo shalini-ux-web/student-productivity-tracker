@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Task - StudySpace</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(80,50,130,0.1);
+        }
+
+        h1 {
+            color: #704bb9;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded5f2;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #704bb9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #704bb9;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>✏️ Edit Your Task</h1>
+
+    <form method="POST">
+
+        <label>Task Name</label>
+
+        <input
+            type="text"
+            name="task"
+            value="{{ task['task'] }}"
+            required
+        >
+
+        <label>Priority</label>
+
+        <select name="priority">
+
+            <option value="High"
+                {% if task['priority'] == 'High' %}selected{% endif %}>
+                High
+            </option>
+
+            <option value="Medium"
+                {% if task['priority'] == 'Medium' or not task['priority'] %}selected{% endif %}>
+                Medium
+            </option>
+
+            <option value="Low"
+                {% if task['priority'] == 'Low' %}selected{% endif %}>
+                Low
+            </option>
+
+        </select>
+
+        <label>Due Date</label>
+
+        <input
+            type="date"
+            name="due_date"
+            value="{{ task['due_date'] or '' }}"
+        >
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a class="back" href="/">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
